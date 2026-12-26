@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The First Piece</title>
+  <style>
+    body {
+      background: #101b16;
+      color: #e8f5e9;
+      font-family: Georgia, serif;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    input, button {
+      font-size: 1rem;
+      padding: 10px;
+      margin: 5px;
+    }
+    img {
+      max-height: 65vh;
+      max-width: 90%;
+    }
+    a { color: #a4e8b3; }
+  </style>
+</head>
+<body>
+  <h1>The First Piece</h1>
+  <p>Speak the answer to reveal what was lost.</p>
+
+  <form id="gate">
+    <input id="answer" placeholder="Your answer" autocomplete="off">
+    <button type="submit">Unlock</button>
+  </form>
+
+  <p id="feedback"></p>
+
+  <div id="reward" hidden>
+    <h2>You found the ha.</h2>
+    <img src="ha.webp" alt="The ha">
+    <p><a href="ha.webp" download>Download the ha</a></p>
+  </div>
+
+  <script>
+    document.getElementById("gate").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const answer = document.getElementById("answer").value.trim().toUpperCase();
+
+      if (answer === "WIND") {
+        document.getElementById("reward").hidden = false;
+        document.getElementById("feedback").textContent = "";
+      } else {
+        document.getElementById("feedback").textContent = "The blade remains hidden.";
+      }
+    });
+  </script>
+</body>
+</html>
